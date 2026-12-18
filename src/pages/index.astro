@@ -1,0 +1,143 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import hero from '../assets/hero.jpg';
+import about from '../assets/about.jpg';
+import { portfolio, services, site, stats, team, values } from '../site';
+
+const filters = [
+  { id: 'all', name: 'All' },
+  { id: 'web', name: 'Web' },
+  { id: 'marketing', name: 'Marketing' },
+];
+---
+
+<Base>
+  <section class="hero">
+    <Image
+      src={hero}
+      alt=""
+      widths={[640, 960, 1440, 1920, 2182]}
+      sizes="100vw"
+      class="hero-image"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <div class="hero-text">
+      <h1>{site.name}</h1>
+      <p>{site.tagline}</p>
+      <a class="button" href="#about">Learn more</a>
+    </div>
+  </section>
+
+  <section id="about" class="about wrap">
+    <div>
+      <h2>About us</h2>
+      <p>{site.description}</p>
+    </div>
+    <Image src={about} alt="" widths={[458, 916]} sizes="(min-width: 800px) 50vw, 94vw" />
+  </section>
+
+  <section class="band" aria-label="By the numbers">
+    <ul class="wrap stats">
+      {stats.map((stat) => (
+        <li>
+          <Icon name={stat.icon} />
+          <strong>{stat.value}</strong>
+          {stat.label}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="services" class="section wrap">
+    <h2 class="title">Services. What we do.</h2>
+    <p class="intro">
+      Whether you need full service marketing planning and web design, or just
+      looking for help in one area, we’re here to be your partner and exceed
+      your expectations.
+    </p>
+    <ul class="services">
+      {services.map((service) => (
+        <li>
+          <span class="service-icon" style={`color: ${service.color}`}><Icon name={service.icon} /></span>
+          <div>
+            <h3>{service.name}</h3>
+            <p>{service.text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="band" aria-label="Our values">
+    <ul class="wrap values">
+      {values.map((value) => (
+        <li>
+          <span class="circle"><Icon name={value.icon} /></span>
+          <h3>{value.name}</h3>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="portfolio" class="section wrap">
+    <h2 class="title">A selection of our work</h2>
+    <fieldset class="filters">
+      <legend class="visually-hidden">Filter by type of work</legend>
+      {filters.map((filter) => (
+        <label>
+          <input type="radio" name="filter" value={filter.id} checked={filter.id === 'all'} autocomplete="off" />
+          <span>{filter.name}</span>
+        </label>
+      ))}
+    </fieldset>
+    <ul class="portfolio">
+      {portfolio.map(({ name, image, type }) => (
+        <li data-type={type}>
+          <Image
+            src={image}
+            alt=""
+            widths={[300, 450, 600, 900]}
+            sizes="(min-width: 1200px) 270px, (min-width: 900px) 23vw, (min-width: 560px) 46vw, 92vw"
+          />
+          {name}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="team" class="section wrap">
+    <h2 class="title">Our team</h2>
+    <ul class="team">
+      {team.map((person) => (
+        <li>
+          <Image src={person.image} alt="" width={288} densities={[1, 2]} />
+          <h3>{person.name}</h3>
+          <p>{person.title}<br />{person.role}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2 class="title">Get in touch</h2>
+      <p class="intro">Feel free to drop us a line</p>
+      <p class="contact-info">
+        <span><Icon name="marker" /> {site.location}</span>
+        <a href={`mailto:${site.email}`}><Icon name="envelope" /> {site.email}</a>
+      </p>
+      <form name="contact" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="website">
+        <input type="hidden" name="form-name" value="contact" />
+        <p hidden><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label></p>
+        <label>Name <input type="text" name="name" autocomplete="name" required /></label>
+        <label>Email <input type="email" name="email" autocomplete="email" required /></label>
+        <label>Phone (optional) <input type="tel" name="phone" autocomplete="tel" /></label>
+        <label class="full">Message <textarea name="message" rows="6" required></textarea></label>
+        <button class="button" type="submit">Send message</button>
+      </form>
+    </div>
+  </section>
+</Base>

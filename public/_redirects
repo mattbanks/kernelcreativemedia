@@ -1,0 +1,7 @@
+# Send the default Netlify subdomain to the primary domain
+https://nervous-euler-fdae1e.netlify.com/* https://www.kernelcreativemedia.com/:splat 301!
+https://nervous-euler-fdae1e.netlify.app/* https://www.kernelcreativemedia.com/:splat 301!
+
+# Old Hugo URLs
+/index.xml / 301
+/sitemap.xml /sitemap-index.xml 301
