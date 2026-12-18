@@ -1,0 +1,19 @@
+---
+interface Props {
+  back?: boolean;
+}
+
+const { back = false } = Astro.props;
+---
+
+<svg class:list={['arrow', { back }]} viewBox="0 0 30 30" aria-hidden="true">
+  <rect x="1.5" y="1.5" width="27" height="27" rx="3" fill="var(--ink)" />
+  <path
+    d="M8 15H22M15 8L22 15L15 22"
+    transform={back ? 'rotate(180 15 15)' : undefined}
+    fill="none"
+    stroke="var(--yellow)"
+    stroke-width="2.625"
+    stroke-linecap="square"
+  />
+</svg>

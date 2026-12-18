@@ -64,7 +64,17 @@ button { font: inherit; color: inherit; cursor: pointer; border: none; padding: 
   transition: box-shadow .2s, transform .2s;
 }
 .arrow {
-  font: 1.4em/1 Arial, sans-serif;
+  width: 1.75em;
+  height: 1.75em;
+  margin: -.0875em;
+  flex: none;
+}
+.arrow rect { transform-origin: center; transform: rotate(-8deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .arrow, .arrow rect { transition: transform .2s ease-out; }
+  :is(a, button):is(:hover, :focus-visible) .arrow { transform: translateX(4px); }
+  :is(a, button):is(:hover, :focus-visible) .arrow.back { transform: translateX(-4px); }
+  :is(a, button):is(:hover, :focus-visible) .arrow rect { transform: rotate(0); }
 }
 .button:hover, .site-header nav a:last-child:hover { box-shadow: 4px 4px var(--ink); transform: translate(-2px,-2px); }
 .text-link { margin-left: 1.6em; font-weight: 700; text-underline-offset: .35em; }

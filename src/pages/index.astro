@@ -1,4 +1,5 @@
 ---
+import Arrow from '../components/Arrow.astro';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
@@ -31,7 +32,7 @@ const filters = [
         <p class="eyebrow">{site.name}</p>
         <h1>Make the web<br />work for <em>you.</em></h1>
         <p>Web development, strategy, and marketing for your business.</p>
-        <a class="button" href="#services">Our services<span class="arrow" aria-hidden="true">→</span></a>
+        <a class="button" href="#services">Our services<Arrow /></a>
         <a class="text-link" href="#about">About us</a>
       </div>
     </div>
@@ -110,7 +111,7 @@ const filters = [
         </li>
       ))}
     </ul>
-    <a class="button" href="#contact">Start a project<span class="arrow" aria-hidden="true">→</span></a>
+    <a class="button" href="#contact">Start a project<Arrow /></a>
   </section>
 
   <section id="team" class="section wrap">
@@ -136,7 +137,7 @@ const filters = [
         <label>Email <input type="email" name="email" autocomplete="email" required /></label>
         <label>Phone (optional) <input type="tel" name="phone" autocomplete="tel" /></label>
         <label class="full">Message <textarea name="message" rows="6" required></textarea></label>
-        <button class="button" type="submit">Send message<span class="arrow" aria-hidden="true">→</span></button>
+        <button class="button" type="submit">Send message<Arrow /></button>
       </form>
     </div>
   </section>
