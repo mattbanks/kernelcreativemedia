@@ -187,14 +187,38 @@ button { font: inherit; color: inherit; cursor: pointer; border: none; padding: 
 .filters { display: flex; justify-content: center; gap: 1.75rem; margin: 2rem 0 2.5rem; padding: 0; border: 0; }
 .filters label { position: relative; cursor: pointer; font-weight: 600; text-transform: uppercase; color: var(--ink); }
 .filters input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-.filters span { display: block; padding: 0.35rem 0; border-bottom: 3px solid transparent; }
-.filters input:checked + span { border-color: var(--yellow); }
+.filters span { display: block; padding-top: .35rem; color: var(--text); }
+.filters span::after {
+  content: '';
+  display: block;
+  margin-top: .35rem;
+  height: 3px;
+  background: var(--yellow);
+  transform: scaleX(0);
+}
+.filters label:hover span, .filters input:checked + span { color: var(--ink); }
+.filters input:checked + span::after { transform: scaleX(1); }
 .filters input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }
 #portfolio:has(input[value='web']:checked) [data-type='marketing'],
 #portfolio:has(input[value='marketing']:checked) [data-type='web'] { display: none; }
 .portfolio { display: grid; gap: 2rem; margin-bottom: 3rem; }
 .portfolio li { color: var(--ink); font-weight: 700; }
 .portfolio img { width: 100%; margin-bottom: .85rem; border: 1px solid var(--line); box-shadow: 0 6px 18px #191b2314; }
+
+@keyframes reveal-work {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .filters span { transition: color 180ms ease-out; }
+  .filters span::after { transition: transform 180ms ease-out; }
+
+  /* Switch the animation target so returning to All also animates retained projects. */
+  .filters:has([value="all"]:checked) + .portfolio,
+  .filters:has(:checked:not([value="all"])) + .portfolio li {
+    animation: reveal-work 250ms ease-out;
+  }
+}
 
 /* Team */
 #team { display: grid; gap: 3rem; border-top: 1px solid var(--line); }
