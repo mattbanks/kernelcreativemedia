@@ -1,10 +1,11 @@
 ---
-import { getImage, Image } from 'astro:assets';
+import { Image } from 'astro:assets';
 import '@fontsource-variable/roboto-condensed';
+import '@fontsource-variable/dm-sans';
 import '../styles/global.css';
 import logo from '../assets/logo.png';
 import logoWhite from '../assets/logo-white.png';
-import hero from '../assets/hero.jpg';
+import share from '../assets/share.jpg';
 import { nav, site } from '../site';
 
 interface Props {
@@ -13,10 +14,30 @@ interface Props {
   noindex?: boolean;
 }
 
-const { title = `${site.name} - ${site.tagline}`, noindex = false } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const share = await getImage({ src: hero, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
-const shareImage = new URL(share.src, Astro.site).href;
+const { title = `${site.name} | Web Development & Marketing`, noindex = false } = Astro.props;
+const home = Astro.site!.href;
+const canonical = new URL(Astro.url.pathname, home).href;
+const shareImage = new URL(share.src, home).href;
+const shareAlt = 'Kernel Creative Media — Make the web work for you. Web development, strategy & marketing.';
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${home}#organization`,
+      name: site.name,
+      url: home,
+      logo: new URL(logo.src, home).href,
+      description: site.metaDescription,
+    },
+    {
+      '@type': 'WebSite',
+      name: site.name,
+      url: home,
+      publisher: { '@id': `${home}#organization` },
+    },
+  ],
+};
 const year = new Date().getFullYear();
 ---
 
@@ -26,7 +47,7 @@ const year = new Date().getFullYear();
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
-    <meta name="description" content={site.description} />
+    <meta name="description" content={site.metaDescription} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta name="theme-color" content="#ffffff" />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -38,14 +59,25 @@ const year = new Date().getFullYear();
     <link rel="manifest" href="/site.webmanifest" />
 
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
-    <meta property="og:description" content={site.description} />
+    <meta property="og:description" content={site.metaDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={shareImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content={String(share.width)} />
+    <meta property="og:image:height" content={String(share.height)} />
+    <meta property="og:image:alt" content={shareAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={site.metaDescription} />
+    <meta name="twitter:image" content={shareImage} />
+    <meta name="twitter:image:alt" content={shareAlt} />
+
+    {canonical === home && (
+      <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
+    )}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

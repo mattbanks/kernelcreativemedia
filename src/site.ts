@@ -12,11 +12,10 @@ import vanessa from './assets/team/vanessa.jpg';
 
 export const site = {
   name: 'Kernel Creative Media',
-  tagline: 'make the web work for you',
+  metaDescription:
+    'Kernel Creative Media builds websites and apps and helps businesses reach customers through digital marketing, advertising, and brand strategy.',
   description:
     'Kernel Creative Media is an integrated web and marketing firm with almost two decades of experience. We listen, collaborate, and form customized solutions for you. Let us help grow your business and make it remarkable!',
-  email: 'info@kernelcreativemedia.com',
-  location: 'Saratoga Springs, NY',
 };
 
 export const nav = [
