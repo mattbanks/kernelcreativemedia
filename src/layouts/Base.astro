@@ -85,7 +85,7 @@ const year = new Date().getFullYear();
       <div class="wrap">
         <a href="/"><Image src={logo} alt={site.name} width={150} densities={[1, 2]} loading="eager" /></a>
         <nav aria-label="Main">
-          {nav.map((item) => <a href={item.href}>{item.name}</a>)}
+          {nav.map((item) => <a href={item.href}>{item.name}{item.href === '/#contact' && <span class="arrow" aria-hidden="true">→</span>}</a>)}
         </nav>
       </div>
     </header>

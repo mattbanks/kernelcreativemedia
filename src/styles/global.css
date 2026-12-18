@@ -63,8 +63,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: none; padding: 
   font-weight: 750;
   transition: box-shadow .2s, transform .2s;
 }
-.button::after, .site-header nav a:last-child::after {
-  content: '↗';
+.arrow {
   font: 1.4em/1 Arial, sans-serif;
 }
 .button:hover, .site-header nav a:last-child:hover { box-shadow: 4px 4px var(--ink); transform: translate(-2px,-2px); }
@@ -251,12 +250,20 @@ button { font: inherit; color: inherit; cursor: pointer; border: none; padding: 
   .hero-image { object-position: 64% center; }
 }
 @media (max-width: 759px) {
-  html { scroll-padding-top: 120px; }
+  html { scroll-padding-top: 128px; }
   .site-header .wrap { flex-direction: column; gap: .7rem; padding-block: .75rem; width: 94%; }
   .site-header img { width: 110px; }
   .site-header nav { width: 100%; max-width: 440px; gap: 0; font-size: min(3.8vw,1rem); }
-  .site-header nav a:last-child { padding: .35em .7em; }
-  .site-header nav a:last-child::after { display: none; }
+  .site-header nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+    padding: .5rem .8vw;
+  }
+  .site-header nav a:last-child { padding: .5rem .7em; }
+  .site-header nav .arrow { display: none; }
   .hero-art { position: relative; inset: auto; order: 1; height: 57vw; clip-path: polygon(0 0,36% 0,36% 9vw,55% 9vw,55% 0,100% 0,100% 100%,0 100%); }
   .hero-text { padding-block: 3rem 2.5rem; }
   .hero h1 { font-size: min(13.2vw, 5.6rem); }
